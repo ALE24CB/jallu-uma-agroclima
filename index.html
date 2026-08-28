@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jallu Uma AgroClima | Desafío de Innovación y Tradición Oral</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0c0f12;
+            --bg-card: #141920;
+            --bg-card-hover: #1a222c;
+            --accent-green: #10b981;
+            --accent-gold: #f59e0b;
+            --accent-blue: #38bdf8;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #26303d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 1rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto 5rem;
+        }
+
+        /* Sección Video */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border);
+            margin: 2.5rem 0;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Ficha Técnica */
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .meta-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: 10px;
+        }
+
+        .meta-card h4 {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+        }
+
+        .meta-card p {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Secciones Generales */
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin: 3.5rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title span {
+            color: var(--accent-green);
+        }
+
+        /* Tablas */
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        /* Storyboard Grid */
+        .storyboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .scene-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .scene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .scene-num {
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .scene-time {
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            color: var(--text-muted);
+        }
+
+        .scene-prompt {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px dashed var(--border);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.82rem;
+            color: #a7f3d0;
+            line-height: 1.4;
+        }
+
+        .scene-narration {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* Bloque Software Architecture */
+        .tech-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tech-step {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent-green);
+            padding: 1.25rem;
+            border-radius: 0 8px 8px 0;
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tech-step h3 {
+            font-size: 1.1rem;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Bitácora IA */
+        .ai-log {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-log h4 {
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .ai-log p {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .ai-log strong {
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.1rem; }
+            .section-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">Desafío de Innovación & Tradición Oral</div>
+        <h1>JALLU UMA AGROCLIMA</h1>
+        <p class="subtitle">Predicción agroclimática andina reinterpretada a través del desarrollo de software y la inteligencia artificial generativa.</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Video Embebido -->
+        <div class="video-wrapper">
+            <!-- REEMPLAZA EL ID DEL VIDEO 'TU_ID_DE_YOUTUBE' POR EL DE TU ENLACE -->
+            <iframe src="https://www.youtube.com/embed/QFp9TCGCu1Q" title="Video Jallu Uma AgroClima" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <!-- Ficha Técnica -->
+        <div class="meta-grid">
+            <div class="meta-card">
+                <h4>Estudiante / Autor</h4>
+                <p>Luis Alejandro Cruz Barrios</p>
+            </div>
+            <div class="meta-card">
+                <h4>Mención Académica</h4>
+                <p>Desarrollo de Software</p>
+            </div>
+            <div class="meta-card">
+                <h4>Relato de Origen</h4>
+                <p>Emilio Kapkique (Pucarani)</p>
+            </div>
+            <div class="meta-card">
+                <h4>Fuente Primaria</h4>
+                <p>Archivo Oral Carrera de Literatura - UMSA</p>
+            </div>
+        </div>
+
+        <!-- Sección 1: El Camino del Héroe -->
+        <h2 class="section-title"><span>01.</span> El Camino del Héroe (Estructura Narrativa)</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etapa</th>
+                        <th>Descripción en la Historia</th>
+                        <th>Conexión Tradición / Software</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Mundo Ordinario</strong></td>
+                        <td>Mateo y los agricultores de Pucarani preparan sus tierras frente a la incertidumbre del clima del altiplano.</td>
+                        <td>Vulnerabilidad recurrente ante heladas y granizadas no anticipadas.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. El Llamado</strong></td>
+                        <td>El riesgo inminente de perder la cosecha de papa por variaciones meteorológicas extremas.</td>
+                        <td>La necesidad de contar con predicción precisa y anticipada.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. La Duda</strong></td>
+                        <td>La incertidumbre de sembrar a ciegas o esperar perdiendo la ventana óptima de cultivo.</td>
+                        <td>Falta de datos e instrumentación en el terreno agrícola.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. El Mentor</strong></td>
+                        <td>El sabio Yatiri, depositario de la lectura de bioindicadores e hidrometeorología ancestral.</td>
+                        <td>El conocimiento de dominio que alimenta las reglas de negocio del software.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Cruce del Umbral</strong></td>
+                        <td>Ascenso ritual al cerro sagrado Huayna Kallami para consultar la cumbre.</td>
+                        <td>Inmersión profunda en el problema para plantear una solución de raíz.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. Las Pruebas</strong></td>
+                        <td>Superar el frío de la altitud e interpretar los tres pozos de agua rituales.</td>
+                        <td>Clasificación de fenómenos: lluvia, helada y granizo.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>7. El Gran Desafío</strong></td>
+                        <td>Determinar qué fenómeno regirá la temporada mediante el ritual de las aguas.</td>
+                        <td>Traducción de variables ambientales en diagnósticos certeros.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>8. La Recompensa</strong></td>
+                        <td>El pozo de <em>Jallu Uma</em> confirma lluvia fértil; la comunidad siembra con seguridad.</td>
+                        <td>La certeza operativa que previene desastres productivos.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>9. El Regreso</strong></td>
+                        <td>Mateo traslada este principio predictivo al ecosistema digital contemporáneo.</td>
+                        <td>Desarrollo de la plataforma agroclimática multiplataforma.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>10. Transformación</strong></td>
+                        <td>La comunidad adopta la app móvil para recibir alertas tempranas en tiempo real.</td>
+                        <td>Sinergia definitiva entre sabiduría andina y tecnología de software.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Sección 2: Arquitectura del Producto de Software -->
+        <h2 class="section-title"><span>02.</span> Solución Tecnológica: Jallu Uma AgroClima</h2>
+        <div class="tech-flow">
+            <div class="tech-step">
+                <h3>1. Entrada (Input)</h3>
+                <p>El productor registra la delimitación de su parcela en el mapa satelital, tipo de cultivo (variedad de papa) y fecha estimada de siembra.</p>
+            </div>
+            <div class="tech-step">
+                <h3>2. Proceso (Algoritmos)</h3>
+                <p>Procesamiento continuo de datos de telemetría: temperatura ambiente, porcentaje de humedad del suelo, punto de rocío y velocidad del viento.</p>
+            </div>
+            <div class="tech-step">
+                <h3>3. Resultado (Output)</h3>
+                <p>Emisión de notificaciones push preventivas de helada en pantalla bloqueada con recomendaciones técnicas de riego por aspersión mitigador.</p>
+            </div>
+        </div>
+
+        <!-- Sección 3: Storyboard & Prompts de IA -->
+        <h2 class="section-title"><span>03.</span> Storyboard Técnico y Prompts Generativos</h2>
+        <div class="storyboard-grid">
+            
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-num">Escena 1 (Plano General)</span>
+                    <span class="scene-time">0:00 – 0:13</span>
+                </div>
+                <div class="scene-prompt">Cinematic wide shot of an indigenous Aymara farmer standing in vast barren potato fields in Pucarani Bolivian altiplano, dramatic dark stormy clouds in sky, photorealistic, cinematic lighting --ar 16:9</div>
+                <p class="scene-narration">"En el altiplano de Pucarani, el inicio de la siembra de papa siempre trae consigo una profunda incertidumbre..."</p>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-num">Escena 2 (Plano Medio)</span>
+                    <span class="scene-time">0:13 – 0:26</span>
+                </div>
+                <div class="scene-prompt">Medium shot of a young Aymara man talking with an old wise Yatiri wearing traditional Andean woven poncho by a campfire, warm firelight reflections, documentary film style --ar 16:9</div>
+                <p class="scene-narration">"Frente a la duda de sembrar a ciegas, Mateo busca el consejo de los abuelos..."</p>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-num">Escena 3 (Plano General)</span>
+                    <span class="scene-time">0:26 – 0:40</span>
+                </div>
+                <div class="scene-prompt">Atmospheric shot of two Aymara men climbing a rocky sacred mountain path towards Cerro Huayna Kallami, mountain mist, dramatic Bolivian Andes landscape, 8k --ar 16:9</div>
+                <p class="scene-narration">"Ambos emprenden el ascenso hacia la cumbre del cerro Huayna Kallami..."</p>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-num">Escena 4 (Plano Detalle)</span>
+                    <span class="scene-time">0:40 – 0:58</span>
+                </div>
+                <div class="scene-prompt">Extreme close-up shot of hands of an Andean wise man carefully examining clear water from three natural rocky mountain spring wells, sacred stones, mystical morning mist --ar 16:9</div>
+                <p class="scene-narration">"En la cima yacen tres tipos de agua: el agua de helada o juyphi uma, el agua de granizo o chhijchi uma..."</p>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-num">Escena 5 (Primer Plano)</span>
+                    <span class="scene-time">0:58 – 1:15</span>
+                </div>
+                <div class="scene-prompt">Close-up portrait of an elderly Aymara wise man smiling serenely, soft rain falling on dark fertile soil, community working peacefully in the background, warm cinematic tone --ar 16:9</div>
+                <p class="scene-narration">"El Yatiri confirma la presencia de Jallu Uma, el agua de lluvia fértil..."</p>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-num">Escena 6 (Macro Detalle)</span>
+                    <span class="scene-time">1:15 – 1:26</span>
+                </div>
+                <div class="scene-prompt">Macro transition shot of a water drop hitting soil and morphing into glowing blue and green digital circuit lines and data nodes, high-tech meets nature, 8k render --ar 16:9</div>
+                <p class="scene-narration">"Hoy en día, las variaciones climáticas son más agresivas e impredecibles..."</p>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-num">Escena 7 (Plano Medio)</span>
+                    <span class="scene-time">1:26 – 1:37</span>
+                </div>
+                <div class="scene-prompt">Medium shot of Mateo, a 24-year-old Bolivian indigenous Aymara young man, male software developer, holding and interacting with a modern smartphone in a rural Andean potato crop field, daylight, photorealistic --ar 16:9</div>
+                <p class="scene-narration">"Nace Jallu Uma, un sistema multiplataforma diseñado para el productor agrícola..."</p>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-num">Escena 8 (Mockup UI)</span>
+                    <span class="scene-time">1:37 – 1:48</span>
+                </div>
+                <div class="scene-prompt">Full screen clean UI UX mobile dashboard design of an agricultural app titled 'Jallu Uma AgroClima', top section shows stylized farm map, cards showing 14°C, 62% humidity ring, and real-time line charts, Figma modern UI --ar 16:9</div>
+                <p class="scene-narration">"El usuario ingresa la variedad de su cultivo. El sistema procesa variables de humedad del suelo..."</p>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-num">Escena 9 (Mockup Notificación)</span>
+                    <span class="scene-time">1:48 – 1:55</span>
+                </div>
+                <div class="scene-prompt">Cinematic medium close-up shot of a modern dark smartphone displaying a green notification card alert reading 'Alerta Preventiva: Clima Óptimo para Siembra', held against a blurred potato crop field, 8k --ar 16:9</div>
+                <p class="scene-narration">"Ante una amenaza inminente de helada, la aplicación emite una alerta inmediata con acciones preventivas..."</p>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-num">Escena 10 (Plano General)</span>
+                    <span class="scene-time">1:55 – 2:00</span>
+                </div>
+                <div class="scene-prompt">Cinematic wide shot of Andean farmers looking at a tablet together in a flourishing potato field at sunset, snowcapped mountains background, cinematic warm light --ar 16:9</div>
+                <p class="scene-narration">"Jallu Uma: Software y tecnología al servicio de la tierra y nuestras raíces comunitarias."</p>
+            </div>
+
+        </div>
+
+        <!-- Sección 4: Bitácora de Uso de IA -->
+        <h2 class="section-title"><span>04.</span> Bitácora de IA: Errores, Ajustes y Soluciones</h2>
+        
+        <div class="ai-log">
+            <h4>1. Inconsistencia de Género y Personaje en Escena 7</h4>
+            <p><strong>Herramienta:</strong> Generador de Imagen IA (SeaArt).</p>
+            <p><strong>Prompt Inicial:</strong> <code>Medium shot video of a modern young Bolivian software engineer holding a sleek smartphone...</code></p>
+            <p><strong>Error Identificado:</strong> El modelo generó un personaje femenino aleatorio, rompiendo la continuidad del protagonista (Mateo).</p>
+            <p><strong>Corrección Aplicada:</strong> Se especificó <code>Mateo, a 24-year-old Bolivian indigenous Aymara young man, male software developer</code> y se añadió <code>woman, female</code> en el prompt negativo.</p>
+            <p><strong>Resultado:</strong> Coherencia total con el personaje principal en la transición a la era contemporánea.</p>
+        </div>
+
+        <div class="ai-log">
+            <h4>2. Recorte y Encuadre en Interfaces de Usuario (Escenas 8 y 9)</h4>
+            <p><strong>Herramienta:</strong> Generador de Imagen IA y CapCut.</p>
+            <p><strong>Error Identificado:</strong> Los mockups generados en formatos verticales quedaban con barras negras o elementos de texto recortados al insertarse en el lienzo 16:9.</p>
+            <p><strong>Corrección Aplicada:</strong> Se rediseñó el prompt de la Escena 8 para generar un dashboard expandido y la Escena 9 incorporó el smartphone integrado sobre un fondo desenfocado del cultivo en 16:9 (<code>--ar 16:9</code>).</p>
+            <p><strong>Resultado:</strong> Integración visual armónica y profesional sin deformaciones ni cortes de interfaz.</p>
+        </div>
+
+        <div class="ai-log">
+            <h4>3. Nivelación de Pistas de Audio y Música Andina</h4>
+            <p><strong>Herramienta:</strong> CapCut & ElevenLabs.</p>
+            <p><strong>Error Identificado:</strong> La pista instrumental de zampoña sobrepasaba las frecuencias de la voz sintética, dificultando la claridad de la narración.</p>
+            <p><strong>Corrección Aplicada:</strong> Reducción de ganancia de la música de fondo a -22 dB y adición de subtítulos sincronizados de alto contraste (blanco con trazo negro).</p>
+            <p><strong>Resultado:</strong> Balance sonoro equilibrado con inteligibilidad óptima de la voz en off.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Jallu Uma AgroClima — Proyecto Académico de Tradición Oral e Innovación Tecnológica</p>
+    </footer>
+
+</body>
+</html>
